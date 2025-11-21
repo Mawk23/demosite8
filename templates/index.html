@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}User List{% endblock %}
+
+{% block content %}
+  <h1>Registered Users</h1>
+  {% if users|length == 0 %}
+    <p>No users yet. <a href="{{ url_for('register') }}">Register one</a>.</p>
+  {% else %}
+    <ul class="list-group">
+      {% for u in users %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ u['username'] }}</span>
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('profile', user_id=u['id']) }}">View</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

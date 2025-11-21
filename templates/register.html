@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+  <h1>Register</h1>
+  <form method="post" class="mb-3">
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input name="username" class="form-control" value="{{ username|default('') }}" required>
+      <div class="form-text">3-30 chars, letters, numbers, - or _</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" value="{{ email|default('') }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Bio</label>
+      <textarea name="bio" class="form-control" rows="4">{{ bio|default('') }}</textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Register</button>
+  </form>
+
+  <a href="{{ url_for('index') }}">Back to list</a>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+{% endblock %}
